@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta Comercial — Woden Ulfar × GroupieTicket</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A84C;
+  --gold2:#F0D080;
+  --dark:#0A0705;
+  --dark2:#120E09;
+  --dark3:#1C1510;
+  --border:rgba(201,168,76,.18);
+  --border2:rgba(201,168,76,.35);
+  --text:#EDE5D0;
+  --muted:#9A8A6A;
+  --gt:#FFFFFF;
+  --gt-bg:#111111;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;line-height:1.6}
+
+/* ── SLIDE SYSTEM ── */
+.deck{width:100%;overflow:hidden}
+.slide{
+  min-height:100vh;width:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:60px 40px;position:relative;overflow:hidden;
+}
+
+/* ── NAV DOTS ── */
+.nav{
+  position:fixed;right:20px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:8px;z-index:100;
+}
+.nav-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--muted);cursor:pointer;transition:all .2s;
+  border:none;
+}
+.nav-dot.active{background:var(--gold);transform:scale(1.4)}
+
+/* ── ORNAMENTS ── */
+.corner{position:absolute;width:80px;height:80px;opacity:.3}
+.corner.tl{top:20px;left:20px;border-top:1px solid var(--gold);border-left:1px solid var(--gold)}
+.corner.tr{top:20px;right:20px;border-top:1px solid var(--gold);border-right:1px solid var(--gold)}
+.corner.bl{bottom:20px;left:20px;border-bottom:1px solid var(--gold);border-left:1px solid var(--gold)}
+.corner.br{bottom:20px;right:20px;border-bottom:1px solid var(--gold);border-right:1px solid var(--gold)}
+
+.divider{
+  width:200px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:20px auto;
+}
+.divider-full{
+  width:100%;max-width:600px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold2),transparent);
+  margin:16px auto;
+}
+
+/* ── TYPOGRAPHY ── */
+.rune{font-family:'Cinzel',serif}
+.slide-num{
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);font-family:'Cinzel',serif;margin-bottom:12px;opacity:.7;
+}
+h1{font-family:'Cinzel',serif;font-size:clamp(28px,5vw,52px);font-weight:900;
+   line-height:1.1;letter-spacing:-.5px;text-align:center}
+h2{font-family:'Cinzel',serif;font-size:clamp(22px,3.5vw,36px);font-weight:700;
+   text-align:center;letter-spacing:.5px}
+h3{font-family:'Cinzel',serif;font-size:18px;font-weight:600;color:var(--gold2)}
+.gold{color:var(--gold)}
+.gold2{color:var(--gold2)}
+.sub{font-size:15px;color:var(--muted);text-align:center;max-width:560px;line-height:1.7}
+
+/* ── SLIDE 1 — COVER ── */
+#s1{background:radial-gradient(ellipse at 50% 30%,#1E1408 0%,var(--dark) 70%)}
+#s1::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(201,168,76,0.04)' stroke-width='0.5'%3E%3Cpath d='M30 5L55 50H5z'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.logos-row{display:flex;align-items:center;gap:28px;justify-content:center;margin-bottom:32px}
+.logo-woden{
+  font-family:'Cinzel',serif;font-size:13px;font-weight:700;
+  color:var(--gold);letter-spacing:2px;text-align:center;
+  border:1px solid var(--border2);padding:10px 18px;border-radius:4px;
+}
+.logo-x{font-size:22px;color:var(--muted)}
+.logo-gt{
+  background:var(--gt-bg);border:1px solid rgba(255,255,255,.15);
+  border-radius:4px;padding:8px 16px;
+  font-family:'Inter',sans-serif;font-size:14px;font-weight:600;
+  color:var(--gt);letter-spacing:-.3px;
+}
+.logo-gt span{opacity:.55}
+.tagline{
+  font-size:13px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);font-family:'Cinzel',serif;margin-top:20px;opacity:.75;
+}
+.cover-detail{
+  font-size:13px;color:var(--muted);margin-top:28px;
+  display:flex;gap:24px;justify-content:center;flex-wrap:wrap;
+}
+.cover-detail span{
+  display:flex;align-items:center;gap:6px;
+}
+.dot-sep{color:var(--border2)}
+
+/* ── CARDS ── */
+.card{
+  background:var(--dark2);border:1px solid var(--border);
+  border-radius:12px;padding:24px;
+}
+.card.gold-border{border-color:var(--border2)}
+
+.cards-grid{
+  display:grid;gap:16px;width:100%;max-width:860px;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+}
+
+/* ── STATS ── */
+.stat-big{font-family:'Cinzel',serif;font-size:clamp(32px,5vw,52px);font-weight:900;color:var(--gold2);line-height:1}
+.stat-label{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-top:4px}
+
+/* ── TICKET TIERS ── */
+.tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;max-width:820px}
+.tier{
+  background:var(--dark2);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;
+}
+.tier-head{padding:18px 20px 14px;border-bottom:1px solid var(--border)}
+.tier-name{font-family:'Cinzel',serif;font-size:18px;font-weight:700}
+.tier.featured{border-color:var(--gold);box-shadow:0 0 30px rgba(201,168,76,.12)}
+.tier.featured .tier-head{background:linear-gradient(135deg,rgba(201,168,76,.08),transparent)}
+.tier-body{padding:18px 20px}
+.price-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.price-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.price-val{font-family:'Cinzel',serif;font-size:20px;font-weight:700;color:var(--gold2)}
+.comm-row{
+  margin-top:14px;padding:10px 12px;
+  background:rgba(201,168,76,.06);border-radius:8px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.comm-label{font-size:11px;color:var(--muted)}
+.comm-val{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:var(--gold)}
+
+/* ── BENEFITS ── */
+.benefit-row{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:14px 0;border-bottom:1px solid var(--border);
+}
+.benefit-row:last-child{border:none}
+.benefit-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:rgba(201,168,76,.08);border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;flex-shrink:0;
+}
+.benefit-text h4{font-size:14px;font-weight:600;color:var(--gold2);margin-bottom:2px}
+.benefit-text p{font-size:13px;color:var(--muted);line-height:1.5}
+
+/* ── PAUTA SECTION ── */
+.pauta-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:820px}
+.pauta-item{
+  background:var(--dark2);border:1px solid var(--border);
+  border-radius:12px;padding:20px;
+  display:flex;gap:14px;align-items:flex-start;
+}
+.pauta-num{
+  font-family:'Cinzel',serif;font-size:28px;font-weight:900;
+  color:var(--border2);line-height:1;flex-shrink:0;
+}
+
+/* ── REVENUE TABLE ── */
+.rev-table{width:100%;max-width:640px;border-collapse:collapse}
+.rev-table th{
+  font-size:11px;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--muted);padding:8px 16px;text-align:left;
+  border-bottom:1px solid var(--border2);font-family:'Cinzel',serif;
+}
+.rev-table td{
+  padding:12px 16px;font-size:14px;border-bottom:1px solid var(--border);
+}
+.rev-table tr:last-child td{border:none;background:rgba(201,168,76,.05)}
+.rev-table tr:last-child td:first-child{font-family:'Cinzel',serif;font-weight:700;color:var(--gold2)}
+.rev-table .num{font-family:'Cinzel',serif;font-weight:600;text-align:right}
+.rev-table .highlight{color:var(--gold2);font-weight:700}
+
+/* ── TIMELINE ── */
+.timeline{width:100%;max-width:660px}
+.tl-item{
+  display:flex;gap:20px;align-items:flex-start;
+  padding-bottom:24px;position:relative;
+}
+.tl-item:not(:last-child)::before{
+  content:'';position:absolute;left:17px;top:36px;bottom:0;
+  width:1px;background:linear-gradient(180deg,var(--gold),transparent);
+}
+.tl-dot{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  background:var(--dark3);border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;
+}
+.tl-content h4{font-size:14px;font-weight:600;color:var(--gold2);margin-bottom:3px}
+.tl-content p{font-size:13px;color:var(--muted);line-height:1.5}
+.tl-date{
+  font-size:10px;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--gold);font-family:'Cinzel',serif;margin-bottom:4px;opacity:.8;
+}
+
+/* ── CTA SLIDE ── */
+#s7{background:radial-gradient(ellipse at 50% 60%,#1A1005 0%,var(--dark) 70%)}
+.cta-box{
+  background:linear-gradient(135deg,rgba(201,168,76,.08),rgba(201,168,76,.03));
+  border:1px solid var(--border2);border-radius:16px;
+  padding:40px 48px;text-align:center;max-width:580px;
+}
+.cta-box h2{margin-bottom:16px}
+.cta-box p{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:24px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{
+  background:var(--gold);color:var(--dark);
+  font-family:'Cinzel',serif;font-size:13px;font-weight:700;
+  letter-spacing:1px;padding:12px 28px;border-radius:8px;
+  text-decoration:none;border:none;cursor:pointer;
+}
+.btn-secondary{
+  background:transparent;color:var(--gold);
+  font-family:'Cinzel',serif;font-size:13px;font-weight:600;
+  letter-spacing:1px;padding:11px 28px;border-radius:8px;
+  text-decoration:none;border:1px solid var(--border2);cursor:pointer;
+}
+.contact-row{
+  display:flex;gap:24px;justify-content:center;flex-wrap:wrap;
+  margin-top:28px;
+}
+.contact-item{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.contact-item strong{color:var(--text)}
+
+/* ── PILL ── */
+.pill{
+  display:inline-block;font-size:10px;font-weight:600;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:4px 12px;border-radius:20px;font-family:'Cinzel',serif;
+}
+.pill-gold{background:rgba(201,168,76,.12);color:var(--gold);border:1px solid var(--border2)}
+.pill-dark{background:rgba(255,255,255,.05);color:var(--muted);border:1px solid rgba(255,255,255,.1)}
+
+/* ── SCROLL HINT ── */
+.scroll-hint{
+  position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+  font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;
+  font-family:'Cinzel',serif;opacity:.5;display:flex;align-items:center;gap:8px;
+}
+.arrow-down{animation:bounce 1.8s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+/* ── GLOW ── */
+.glow{text-shadow:0 0 40px rgba(201,168,76,.4)}
+</style>
+</head>
+<body>
+
+<!-- NAV DOTS -->
+<nav class="nav" aria-label="Navegación de diapositivas">
+  <button class="nav-dot active" onclick="goTo(0)" aria-label="Slide 1"></button>
+  <button class="nav-dot" onclick="goTo(1)" aria-label="Slide 2"></button>
+  <button class="nav-dot" onclick="goTo(2)" aria-label="Slide 3"></button>
+  <button class="nav-dot" onclick="goTo(3)" aria-label="Slide 4"></button>
+  <button class="nav-dot" onclick="goTo(4)" aria-label="Slide 5"></button>
+  <button class="nav-dot" onclick="goTo(5)" aria-label="Slide 6"></button>
+  <button class="nav-dot" onclick="goTo(6)" aria-label="Slide 7"></button>
+</nav>
+
+<div class="deck">
+
+<!-- ══════════════════════════════
+     SLIDE 1 — PORTADA
+══════════════════════════════ -->
+<section class="slide" id="s1">
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+
+  <div class="logos-row">
+    <div class="logo-woden">⚔ WODEN ULFAR</div>
+    <div class="logo-x">×</div>
+    <div class="logo-gt">groupie<span>ticket</span></div>
+  </div>
+
+  <div class="slide-num">Propuesta Comercial · 2026</div>
+
+  <h1 class="gold glow" style="max-width:700px">
+    La boletera<br>del Festival Vikingo<br>de Guadalajara
+  </h1>
+
+  <div class="divider"></div>
+
+  <p class="sub">
+    Una alianza estratégica para vender más boletos, cobrar más rápido y llevar el festival al siguiente nivel con pauta digital incluida.
+  </p>
+
+  <div class="cover-detail" style="margin-top:32px">
+    <span>📅 27 y 28 de junio, 2026</span>
+    <span class="dot-sep">·</span>
+    <span>📍 Lienzo Charro "Los Ángeles", Guadalajara</span>
+    <span class="dot-sep">·</span>
+    <span>🎟 3 tipos de pase</span>
+  </div>
+
+  <div class="tagline" style="margin-top:36px">Confidencial · Solo para Woden Ulfar</div>
+
+  <div class="scroll-hint"><span class="arrow-down">↓</span> desliza para continuar</div>
+</section>
+
+<!-- ══════════════════════════════
+     SLIDE 2 — EL FESTIVAL
+══════════════════════════════ -->
+<section class="slide" id="s2" style="background:var(--dark2)">
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+
+  <div class="slide-num">01 · El evento</div>
+  <h2>Woden Ulfar 2026</h2>
+  <div class="divider-full"></div>
+  <p class="sub" style="margin-bottom:32px">El festival vikingo y medieval más grande de Jalisco — combates, música, arquería y experiencias inmersivas únicas en la región.</p>
+
+  <div class="cards-grid" style="max-width:820px">
+    <div class="card" style="text-align:center;padding:28px 20px">
+      <div class="stat-big">2</div>
+      <div class="stat-label">días de festival</div>
+      <div style="margin-top:12px;font-size:13px;color:var(--muted)">Sáb 27 · 2 PM – 12 AM<br>Dom 28 · 11 AM – 8 PM</div>
+    </div>
+    <div class="card" style="text-align:center;padding:28px 20px">
+      <div class="stat-big">3</div>
+      <div class="stat-label">tiers de boleto</div>
+      <div style="margin-top:12px;font-size:13px;color:var(--muted)">Vikingo · Thor · Valhalla</div>
+    </div>
+    <div class="card" style="text-align:center;padding:28px 20px">
+      <div class="stat-big gold2">2×1</div>
+      <div class="stat-label">en primera fase</div>
+      <div style="margin-top:12px;font-size:13px;color:var(--muted)">Incentivo de compra anticipada activo</div>
+    </div>
+    <div class="card" style="text-align:center;padding:28px 20px">
+      <div class="stat-big">$390</div>
+      <div class="stat-label">precio entrada desde</div>
+      <div style="margin-top:12px;font-size:13px;color:var(--muted)">Pase Vikingo 1 día</div>
+    </div>
+  </div>
+
+  <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+    <span class="pill pill-gold">Folk · Medieval · Épico</span>
+    <span class="pill pill-dark">Camping VIP disponible</span>
+    <span class="pill pill-dark">Arquería · Combate · Gastronomía</span>
+    <span class="pill pill-dark">Experiencia familiar</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     SLIDE 3 — PAQUETES & PROYECCIÓN
+══════════════════════════════ -->
+<section class="slide" id="s3">
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+
+  <div class="slide-num">02 · Paquetes y proyección de ingresos</div>
+  <h2>Estructura de boletos</h2>
+  <div class="divider-full"></div>
+
+  <div class="tier-grid" style="margin-bottom:28px">
+
+    <!-- VIKINGO -->
+    <div class="tier">
+      <div class="tier-head">
+        <div class="tier-name">🐺 Pase Vikingo</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">Acceso general</div>
+      </div>
+      <div class="tier-body">
+        <div class="price-row"><span class="price-label">Adulto 1 día</span><span class="price-val">$390</span></div>
+        <div class="price-row"><span class="price-label">Adulto 2 días</span><span class="price-val">$700</span></div>
+        <div class="price-row"><span class="price-label">Niño 1 día</span><span class="price-val">$220</span></div>
+        <div class="price-row"><span class="price-label">Niño 2 días</span><span class="price-val">$400</span></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px">+ $120 camping · + $80 niño camping</div>
+        <div class="comm-row">
+          <span class="comm-label">Comisión GT (10%)</span>
+          <span class="comm-val">$39–$70</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- THOR -->
+    <div class="tier featured">
+      <div class="tier-head">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="tier-name gold2">⚡ Pase Thor</div>
+          <span class="pill pill-gold">Popular</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">Incluye actividades premium</div>
+      </div>
+      <div class="tier-body">
+        <div class="price-row"><span class="price-label">Adulto 1 día</span><span class="price-val">$790</span></div>
+        <div class="price-row"><span class="price-label">Adulto 2 días</span><span class="price-val">$1,390</span></div>
+        <div class="price-row"><span class="price-label">Niño 1 día</span><span class="price-val">$490</span></div>
+        <div class="price-row"><span class="price-label">Niño 2 días</span><span class="price-val">$890</span></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px">Rol · Jabalina · Hachas · Arquería · Camping VIP</div>
+        <div class="comm-row">
+          <span class="comm-label">Comisión GT (10%)</span>
+          <span class="comm-val">$79–$139</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VALHALLA -->
+    <div class="tier">
+      <div class="tier-head">
+        <div class="tier-name" style="color:var(--gold2)">🏛 Pase Valhalla</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">Experiencia completa</div>
+      </div>
+      <div class="tier-body">
+        <div class="price-row"><span class="price-label">Adulto 1 día</span><span class="price-val">$1,200</span></div>
+        <div class="price-row"><span class="price-label">Adulto 2 días</span><span class="price-val">$2,200</span></div>
+        <div class="price-row"><span class="price-label">Niño 1 día</span><span class="price-val">$790</span></div>
+        <div class="price-row"><span class="price-label">Niño 2 días</span><span class="price-val">$1,400</span></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px">Thor + Camping VIP + actividades ilimitadas</div>
+        <div class="comm-row">
+          <span class="comm-label">Comisión GT (10%)</span>
+          <span class="comm-val">$120–$220</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- REVENUE TABLE -->
+  <div style="width:100%;max-width:640px">
+    <h3 style="text-align:center;margin-bottom:14px;font-size:14px;letter-spacing:1px">Proyección de ingresos para GroupieTicket</h3>
+    <table class="rev-table">
+      <thead>
+        <tr><th>Escenario</th><th>Boletos vendidos</th><th>Ticket promedio</th><th class="num">Comisión GT</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Conservador (40%)</td><td>~280 asistentes</td><td>$750</td><td class="num">$21,000</td></tr>
+        <tr><td>Base (65%)</td><td>~460 asistentes</td><td>$850</td><td class="num">$39,100</td></tr>
+        <tr><td class="highlight">Optimista (sold out)</td><td class="highlight">~700 asistentes</td><td class="highlight">$950</td><td class="num highlight">$66,500</td></tr>
+      </tbody>
+    </table>
+    <div style="font-size:11px;color:var(--muted);text-align:center;margin-top:8px">*Proyección basada en aforo del Lienzo Charro Los Ángeles y precio promedio ponderado por mix de pases.</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     SLIDE 4 — BENEFICIOS GT
+══════════════════════════════ -->
+<section class="slide" id="s4" style="background:var(--dark2)">
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+
+  <div class="slide-num">03 · ¿Por qué GroupieTicket?</div>
+  <h2>Lo que tú ganas</h2>
+  <div class="divider-full"></div>
+
+  <div style="width:100%;max-width:660px">
+
+    <div class="benefit-row">
+      <div class="benefit-icon">⚡</div>
+      <div class="benefit-text">
+        <h4>Disposición inmediata de efectivo</h4>
+        <p>El dinero de cada boleto vendido llega a tu cuenta de forma inmediata — sin esperar al cierre del evento. Flujo de caja desde el primer día de ventas.</p>
+      </div>
+    </div>
+
+    <div class="benefit-row">
+      <div class="benefit-icon">🎟</div>
+      <div class="benefit-text">
+        <h4>Plataforma de venta digital 24/7</h4>
+        <p>Venta en línea con QR de acceso, gestión de pases por tipo (Vikingo / Thor / Valhalla) y escaneo en puerta desde cualquier dispositivo.</p>
+      </div>
+    </div>
+
+    <div class="benefit-row">
+      <div class="benefit-icon">📊</div>
+      <div class="benefit-text">
+        <h4>Dashboard en tiempo real</h4>
+        <p>Ve cuántos boletos se han vendido por tipo, por día y por canal de origen — mientras el festival está ocurriendo.</p>
+      </div>
+    </div>
+
+    <div class="benefit-row">
+      <div class="benefit-icon">📣</div>
+      <div class="benefit-text">
+        <h4>Campañas de pauta digital incluidas</h4>
+        <p>GroupieTicket activa y financia campañas en Meta Ads orientadas a audiencias de festivales medievales y folk en Jalisco y ZMG. <strong style="color:var(--gold2)">Sin costo adicional para el festival</strong> — GT corre con el gasto de pauta.</p>
+      </div>
+    </div>
+
+    <div class="benefit-row">
+      <div class="benefit-icon">🔒</div>
+      <div class="benefit-text">
+        <h4>Control total de tus boletos</h4>
+        <p>Tú defines cupos por pase, precios por fase (ej. 2×1 primera fase), fechas de cierre de venta y accesos especiales. Sin sorpresas.</p>
+      </div>
+    </div>
+
+    <div class="benefit-row">
+      <div class="benefit-icon">💬</div>
+      <div class="benefit-text">
+        <h4>Soporte WhatsApp de ventas</h4>
+        <p>Integración con tu línea WhatsApp actual (33 3781 4291) — los interesados pueden ser dirigidos directamente al link de compra.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     SLIDE 5 — PAUTA DIGITAL
+══════════════════════════════ -->
+<section class="slide" id="s5">
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+
+  <div class="slide-num">04 · Pauta digital</div>
+  <h2>Campañas pagadas<br>a cargo de GroupieTicket</h2>
+  <div class="divider-full"></div>
+
+  <!-- COMISIÓN DESTACADA -->
+  <div style="background:linear-gradient(135deg,rgba(201,168,76,.12),rgba(201,168,76,.04));border:1px solid var(--gold);border-radius:14px;padding:28px 36px;text-align:center;max-width:520px;margin-bottom:32px">
+    <div style="font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);font-family:'Cinzel',serif;margin-bottom:8px">Modelo de comisión</div>
+    <div style="font-family:'Cinzel',serif;font-size:64px;font-weight:900;color:var(--gold2);line-height:1">10%</div>
+    <div style="font-size:14px;color:var(--muted);margin-top:6px">por boleto vendido — sin cuota fija, sin mensualidad<br>solo pagas cuando vendes</div>
+    <div class="divider" style="margin:16px auto 14px"></div>
+    <div style="font-size:13px;color:var(--text)">Las campañas de pauta digital en Meta Ads están <strong style="color:var(--gold2)">incluidas dentro de esa comisión</strong>.<br>GroupieTicket asume el costo de la inversión publicitaria.</div>
+  </div>
+
+  <div class="pauta-grid">
+
+    <div class="pauta-item">
+      <div class="pauta-num">01</div>
+      <div>
+        <h4 style="font-size:14px;font-weight:600;color:var(--gold2);margin-bottom:4px">Campaña Meta Ads</h4>
+        <p style="font-size:13px;color:var(--muted);line-height:1.5">Anuncios segmentados a fans de festivales medievales, vikingos, folk y actividades históricas en Guadalajara, ZMG y Jalisco.</p>
+      </div>
+    </div>
+
+    <div class="pauta-item">
+      <div class="pauta-num">02</div>
+      <div>
+        <h4 style="font-size:14px;font-weight:600;color:var(--gold2);margin-bottom:4px">Retargeting de compradores</h4>
+        <p style="font-size:13px;color:var(--muted);line-height:1.5">Impactamos a quienes visitaron el link de compra pero no finalizaron — el segmento de mayor conversión.</p>
+      </div>
+    </div>
+
+    <div class="pauta-item">
+      <div class="pauta-num">03</div>
+      <div>
+        <h4 style="font-size:14px;font-weight:600;color:var(--gold2);margin-bottom:4px">Presencia en app y web GT</h4>
+        <p style="font-size:13px;color:var(--muted);line-height:1.5">El festival aparece en el catálogo de GroupieTicket, visible para toda su base de usuarios activos en Jalisco.</p>
+      </div>
+    </div>
+
+    <div class="pauta-item">
+      <div class="pauta-num">04</div>
+      <div>
+        <h4 style="font-size:14px;font-weight:600;color:var(--gold2);margin-bottom:4px">Urgencia y fases de precio</h4>
+        <p style="font-size:13px;color:var(--muted);line-height:1.5">Activamos comunicación de "quedan X boletos" y "la fase 2×1 cierra en Y días" para acelerar ventas en momentos clave.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     SLIDE 6 — TIMELINE
+══════════════════════════════ -->
+<section class="slide" id="s6" style="background:var(--dark2)">
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+
+  <div class="slide-num">05 · Plan de trabajo</div>
+  <h2>Del acuerdo al sold out</h2>
+  <div class="divider-full"></div>
+  <p class="sub" style="margin-bottom:32px">De la firma al festival — 4 semanas de ejecución.</p>
+
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot">🤝</div>
+      <div class="tl-content">
+        <div class="tl-date">Semana 1 — Hoy</div>
+        <h4>Firma de acuerdo y setup</h4>
+        <p>Contrato de boletería (10% comisión), configuración de evento en plataforma GroupieTicket, carga de 3 pases con precios y cupos, activación del link de venta.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">🚀</div>
+      <div class="tl-content">
+        <div class="tl-date">Semana 1–2 — Apertura de ventas</div>
+        <h4>Lanzamiento y campaña fase 2×1</h4>
+        <p>Apertura de ventas digitales con el 2×1 activo. GT activa la primera campaña Meta Ads orientada a la comunidad vikingo/folk de la ZMG. Link de WhatsApp integrado.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">📈</div>
+      <div class="tl-content">
+        <div class="tl-date">Semana 2–3 — Aceleración</div>
+        <h4>Cierre de primera fase + retargeting</h4>
+        <p>Comunicación de urgencia: "La primera fase cierra el [fecha]". Retargeting a personas que visitaron el link sin comprar. Reporte de ventas semanal al equipo Woden.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">⚡</div>
+      <div class="tl-content">
+        <div class="tl-date">Semana 3–4 — Recta final</div>
+        <h4>Campaña de cierre y sold out push</h4>
+        <p>Campaña de "últimos boletos", activación en Instagram Stories. Entrega de QRs a asistentes confirmados. Briefing de escaneo en puerta para el equipo del festival.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">🏆</div>
+      <div class="tl-content">
+        <div class="tl-date">27–28 junio — Evento</div>
+        <h4>Festival + acceso digital + liquidación</h4>
+        <p>Escaneo de QRs en puerta, soporte en tiempo real, dashboard de accesos. Liquidación final de ingresos al cierre del evento.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     SLIDE 7 — CTA
+══════════════════════════════ -->
+<section class="slide" id="s7">
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+
+  <div class="cta-box">
+    <div class="logos-row" style="margin-bottom:20px">
+      <div class="logo-woden" style="font-size:11px;padding:8px 14px">⚔ WODEN ULFAR</div>
+      <div class="logo-x" style="font-size:16px">×</div>
+      <div class="logo-gt" style="font-size:12px">groupie<span>ticket</span></div>
+    </div>
+
+    <h2 class="gold" style="font-size:clamp(20px,3vw,30px)">¿Listo para llenar el Lienzo Charro?</h2>
+    <div class="divider"></div>
+    <p>Una sola firma activa la plataforma de venta, la pauta digital y la disposición inmediata de efectivo. GroupieTicket pone la tecnología — tú pones el festival épico.</p>
+
+    <div style="background:rgba(201,168,76,.06);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:20px 0;text-align:left">
+      <div style="font-size:12px;color:var(--gold);font-family:'Cinzel',serif;letter-spacing:1px;margin-bottom:10px">RESUMEN DEL TRATO</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.9">
+        ✦ Comisión GroupieTicket: <strong style="color:var(--gold2)">10% por boleto vendido</strong><br>
+        ✦ Cuota fija o mensualidad: <strong style="color:var(--gold2)">$0 — solo pagas cuando vendes</strong><br>
+        ✦ Pauta Meta Ads: <strong style="color:var(--gold2)">financiada por GT dentro del 10%</strong><br>
+        ✦ Disposición de efectivo: <strong style="color:var(--text)">inmediata por venta</strong><br>
+        ✦ Setup, plataforma y soporte: <strong style="color:var(--text)">sin costo adicional</strong><br>
+        ✦ Control total de cupos y precios: <strong style="color:var(--text)">del organizador</strong>
+      </div>
+    </div>
+
+    <div class="cta-btns">
+      <a href="https://groupieticket.com" target="_blank" class="btn-primary">Aceptar propuesta</a>
+      <a href="https://wa.me/523316005011" target="_blank" class="btn-secondary">Hablar por WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="contact-row">
+    <div class="contact-item">🌐 <strong>groupieticket.com</strong></div>
+    <div class="contact-item">📱 <strong>groupieticket</strong> en redes</div>
+  </div>
+</section>
+
+</div><!-- /deck -->
+
+<script>
+const slides=document.querySelectorAll('.slide');
+const dots=document.querySelectorAll('.nav-dot');
+let current=0;
+
+function goTo(i){
+  slides[i].scrollIntoView({behavior:'smooth'});
+  dots.forEach(d=>d.classList.remove('active'));
+  dots[i].classList.add('active');
+  current=i;
+}
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const idx=Array.from(slides).indexOf(e.target);
+      dots.forEach(d=>d.classList.remove('active'));
+      if(dots[idx])dots[idx].classList.add('active');
+      current=idx;
+    }
+  });
+},{threshold:.5});
+
+slides.forEach(s=>obs.observe(s));
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();if(current<slides.length-1)goTo(current+1)}
+  if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();if(current>0)goTo(current-1)}
+});
+</script>
+</body>
+</html>
